@@ -20,13 +20,14 @@ nav {
     padding: 15px;
 }
 
-nav span {
+nav a {
     color: #1F3557;
     margin: 0 25px;
     font-weight: bold;
+    text-decoration: none;
 }
 
-nav span:first-child {
+nav a.activo {
     background-color: #1F3557;
     color: white;
     padding: 10px 25px;
