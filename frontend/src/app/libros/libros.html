@@ -1,1 +1,35 @@
-<p>libros works!</p>
+<h2>Gestión de Libros</h2>
+
+@if (cargando()) {
+  <p>Cargando...</p>
+} @else if (error()) {
+  <p>{{ error() }}</p>
+} @else {
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Título</th>
+        <th>Autor</th>
+        <th>Estado</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (libro of libros(); track libro.id) {
+        <tr>
+          <td>{{ libro.id }}</td>
+          <td>
+            <a [routerLink]="['/libros', libro.id]">{{ libro.titulo }}</a>
+          </td>
+          <td>{{ libro.autor }}</td>
+          <td>{{ libro.disponible ? 'Disponible' : 'No disponible' }}</td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="4">No hay libros registrados.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}

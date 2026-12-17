@@ -1,5 +1,5 @@
 export interface Prestamo {
-    readonly idPrestamo: number;
+    readonly id: number;
     idLibro: number;
     idSocio: number;
     fechaPrestamo: string;

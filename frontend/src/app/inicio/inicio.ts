@@ -10,7 +10,7 @@ import type { Libro } from '../models/libro';
 export class Inicio {
 
   libro: Libro = {
-    idLibro: 4,
+    id: 4,
     titulo: 'Hábitos atómicos',
     autor: 'James Clear',
     disponible: true

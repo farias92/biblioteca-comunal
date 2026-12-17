@@ -1,2 +1,14 @@
 <h2>Detalle del libro</h2>
-<p>ID del libro: {{ id() }}</p>
+
+@if (cargando()) {
+  <p>Cargando...</p>
+} @else if (error()) {
+  <p>{{ error() }}</p>
+} @else if (libro(); as datos) {
+  <p>ID: {{ datos.id }}</p>
+  <p>Título: {{ datos.titulo }}</p>
+  <p>Autor: {{ datos.autor }}</p>
+  <p>Estado: {{ datos.disponible ? 'Disponible' : 'No disponible' }}</p>
+}
+
+<button (click)="volver()">Volver</button>

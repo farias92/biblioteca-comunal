@@ -1,5 +1,5 @@
 export interface Libro {
-    readonly idLibro: number;
+    readonly id: number;
     titulo: string;
     autor: string;
     disponible: boolean;
