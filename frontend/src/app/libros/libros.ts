@@ -1,21 +1,27 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, OnInit, inject, signal, computed } from '@angular/core';
+import { Router  } from '@angular/router';
 import { Libro } from '../models/libro';
 import { LibroApi } from '../services/libro-api';
+import { BotonesLibro } from '../botones-libro/botones-libro';
+import { DisponibilidadPipe } from '../pipes/disponibilidad-pipe';
 
 @Component({
   selector: 'app-libros',
-  imports: [RouterLink],
+  imports: [BotonesLibro, DisponibilidadPipe],
   templateUrl: './libros.html',
   styleUrl: './libros.css'
 })
 export class Libros implements OnInit {
 
   private api = inject(LibroApi);
+  private router = inject(Router);
 
   libros = signal<Libro[]>([]);
   cargando = signal(true);
   error = signal<string | null>(null);
+  totalDisponibles = computed(() =>
+    this.libros().filter(libro => libro.disponible).length
+  );
 
   ngOnInit(): void {
     this.api.listar().subscribe({
@@ -30,4 +36,7 @@ export class Libros implements OnInit {
     });
   }
 
+  mostrarDetalle(id: number): void {
+    this.router.navigate(['/libros', id]);
+  }
 }

@@ -1,1 +1,43 @@
-<p>prestamos works!</p>
+<h2>Gestión de Préstamos</h2>
+
+@if (cargando()) {
+  <p>Cargando...</p>
+} @else if (error()) {
+  <p>{{ error() }}</p>
+} @else {
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Libro</th>
+        <th>Socio</th>
+        <th>Fecha de préstamo</th>
+        <th>Fecha de devolución</th>
+        <th>Estado</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (prestamo of prestamos(); track prestamo.id) {
+        <tr>
+          <td>{{ prestamo.id }}</td>
+          <td>{{ buscarLibro(prestamo.idLibro) }}</td>
+          <td>{{ buscarSocio(prestamo.idSocio) }}</td>
+          <td>{{ prestamo.fechaPrestamo | date:'dd/MM/yyyy' }}</td>
+          <td>
+            @if (prestamo.fechaDevolucion) {
+              {{ prestamo.fechaDevolucion | date:'dd/MM/yyyy' }}
+            } @else {
+              Pendiente
+            }
+          </td>
+          <td>{{ prestamo.estado === 'activo' ? 'Activo' : 'Devuelto' }}</td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="6">No hay préstamos registrados.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}

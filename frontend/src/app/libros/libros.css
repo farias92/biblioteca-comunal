@@ -1,0 +1,17 @@
+.disponible {
+  background-color: #B5EC57;
+  color: #1F3557;
+  padding: 5px;
+  border-radius: 5px;
+}
+
+.no-disponible {
+  background-color: #EF4444;
+  color: white;
+  padding: 5px;
+  border-radius: 5px;
+}
+
+p {
+  text-align: center;
+}

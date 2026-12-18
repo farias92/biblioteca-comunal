@@ -2,10 +2,11 @@ import { Component, OnInit, inject, input, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { Libro } from '../models/libro';
 import { LibroApi } from '../services/libro-api';
+import { DisponibilidadPipe } from '../pipes/disponibilidad-pipe';
 
 @Component({
   selector: 'app-libro-detalle',
-  imports: [],
+  imports: [DisponibilidadPipe],
   templateUrl: './libro-detalle.html',
   styleUrl: './libro-detalle.css'
 })

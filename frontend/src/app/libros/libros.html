@@ -5,6 +5,8 @@
 } @else if (error()) {
   <p>{{ error() }}</p>
 } @else {
+  <p>Libros disponibles: {{ totalDisponibles() }}</p>
+
   <table>
     <thead>
       <tr>
@@ -12,6 +14,7 @@
         <th>Título</th>
         <th>Autor</th>
         <th>Estado</th>
+        <th>Acciones</th>
       </tr>
     </thead>
 
@@ -19,15 +22,25 @@
       @for (libro of libros(); track libro.id) {
         <tr>
           <td>{{ libro.id }}</td>
-          <td>
-            <a [routerLink]="['/libros', libro.id]">{{ libro.titulo }}</a>
-          </td>
+          <td>{{ libro.titulo }}</td>
           <td>{{ libro.autor }}</td>
-          <td>{{ libro.disponible ? 'Disponible' : 'No disponible' }}</td>
+          <td>
+            <span
+              [class.disponible]="libro.disponible"
+              [class.no-disponible]="!libro.disponible">
+              {{ libro.disponible | disponibilidad }}
+            </span>
+          </td>
+          <td>
+            <app-botones-libro
+              [id]="libro.id"
+              (mostrarDetalle)="mostrarDetalle($event)">
+            </app-botones-libro>
+        </td>
         </tr>
       } @empty {
         <tr>
-          <td colspan="4">No hay libros registrados.</td>
+          <td colspan="5">No hay libros registrados.</td>
         </tr>
       }
     </tbody>

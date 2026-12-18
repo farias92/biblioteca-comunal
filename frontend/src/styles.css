@@ -3,3 +3,26 @@ body {
     margin: 0;
     background-color: white;
 }
+
+h2 {
+  color: #1F3557;
+  text-align: center;
+}
+
+table {
+  width: 90%;
+  margin: 20px auto;
+  border-collapse: collapse;
+  background-color: #E9EDF2;
+}
+
+th {
+  background-color: #1F3557;
+  color: white;
+}
+
+th, td {
+  border: 1px solid #828A94;
+  padding: 12px;
+  text-align: center;
+}
