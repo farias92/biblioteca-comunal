@@ -26,4 +26,8 @@ export class LibroApi {
   actualizar(id: number, libro: Omit<Libro, 'id'>): Observable<Libro> {
     return this.http.put<Libro>(`${this.url}/${id}`, libro);
   }
+
+  eliminar(id: number): Observable<void> {
+  return this.http.delete<void>(`${this.url}/${id}`);
+}
 }

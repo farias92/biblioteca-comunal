@@ -47,12 +47,6 @@
       "titulo": "Crónica de una muerte anunciada",
       "autor": "Gabriel García Márquez",
       "disponible": true
-    },
-    {
-      "titulo": "Don Quijote de la Mancha",
-      "autor": "Miguel de Cervantes Saavedra",
-      "disponible": false,
-      "id": 9
     }
   ],
   "socios": [

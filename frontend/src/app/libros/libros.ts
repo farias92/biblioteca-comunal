@@ -43,4 +43,19 @@ export class Libros implements OnInit {
   editarLibro(id: number): void {
     this.router.navigate(['/libros', id, 'editar']);
   }
+  eliminarLibro(id: number): void {
+    this.error.set(null);
+    this.cargando.set(true);
+
+    this.api.eliminar(id).subscribe({
+      next: () => {
+        this.libros.set(this.libros().filter(libro => libro.id !== id));
+        this.cargando.set(false);
+      },
+      error: () => {
+        this.error.set('No se pudo eliminar el libro.');
+        this.cargando.set(false);
+      }
+    });
+  }
 }
