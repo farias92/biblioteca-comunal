@@ -1,0 +1,19 @@
+div {
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 20px;
+    box-sizing: border-box;
+    background-color: #E9EDF2;
+    border: 1px solid #828A94;
+    border-radius: 5px;
+    text-align: center;
+}
+
+button {
+    background-color: #1F3557;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}

@@ -1,5 +1,4 @@
 import { Component } from '@angular/core';
-import type { Libro } from '../models/libro';
 
 @Component({
   selector: 'app-inicio',
@@ -7,17 +6,6 @@ import type { Libro } from '../models/libro';
   templateUrl: './inicio.html',
   styleUrl: './inicio.css'
 })
-export class Inicio {
-
-  libro: Libro = {
-    id: 4,
-    titulo: 'Hábitos atómicos',
-    autor: 'James Clear',
-    disponible: true
-  };
-
-  get estadoLibro(): string {
-    return this.libro.disponible ? 'Disponible' : 'No disponible';
-  }
+export class Inicio { 
 
 }
