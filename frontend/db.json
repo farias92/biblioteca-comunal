@@ -50,8 +50,8 @@
     },
     {
       "titulo": "Don Quijote de la Mancha",
-      "autor": "Miguel de Cervantes",
-      "disponible": true,
+      "autor": "Miguel de Cervantes Saavedra",
+      "disponible": false,
       "id": 9
     }
   ],

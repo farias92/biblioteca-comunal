@@ -39,4 +39,8 @@ export class Libros implements OnInit {
   mostrarDetalle(id: number): void {
     this.router.navigate(['/libros', id]);
   }
+
+  editarLibro(id: number): void {
+    this.router.navigate(['/libros', id, 'editar']);
+  }
 }

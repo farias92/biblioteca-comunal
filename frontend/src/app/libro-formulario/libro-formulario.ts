@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, OnInit, input } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Libro } from '../models/libro';
@@ -10,10 +10,12 @@ import { LibroApi } from '../services/libro-api';
   styleUrl: './libro-formulario.css',
   templateUrl: './libro-formulario.html',
 })
-export class LibroFormulario {
+export class LibroFormulario implements OnInit {
   
   private api = inject(LibroApi);
   private router = inject(Router);
+
+  id = input<string>();
 
   libro: Omit<Libro, 'id'> = {
     titulo: '',
@@ -23,6 +25,27 @@ export class LibroFormulario {
 
   cargando = signal(false);
   error = signal<string | null>(null);
+
+  ngOnInit(): void {
+    if (this.id()) {
+      this.cargando.set(true);
+
+      this.api.obtener(Number(this.id())).subscribe({
+        next: datos => {
+          this.libro = {
+            titulo: datos.titulo,
+            autor: datos.autor,
+            disponible: datos.disponible
+          };
+          this.cargando.set(false);
+        },
+        error: () => {
+          this.error.set('No se pudo obtener el libro.');
+          this.cargando.set(false);
+        }
+      });
+    }
+  }
 
   guardarLibro(): void {
     this.error.set(null);
@@ -34,7 +57,11 @@ export class LibroFormulario {
 
     this.cargando.set(true);
 
-    this.api.crear(this.libro).subscribe({
+    (this.id()
+      ? this.api.actualizar(Number(this.id()), this.libro)
+      : this.api.crear(this.libro)
+    ).subscribe({
+        
       next: () => {
         this.cargando.set(false);
         this.router.navigate(['/libros']);

@@ -10,5 +10,6 @@ export class BotonesLibro {
 
   id = input.required<number>();
   mostrarDetalle = output<number>();
+  editarLibro = output<number>();
 
 }

@@ -23,4 +23,7 @@ export class LibroApi {
     return this.http.post<Libro>(this.url, libro);
   }
 
+  actualizar(id: number, libro: Omit<Libro, 'id'>): Observable<Libro> {
+    return this.http.put<Libro>(`${this.url}/${id}`, libro);
+  }
 }
