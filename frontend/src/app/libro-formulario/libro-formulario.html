@@ -1,1 +1,41 @@
-<p>libro-formulario works!</p>
+<h2>Registrar libro</h2>
+
+<form (ngSubmit)="guardarLibro()">
+
+  <div>
+    <label for="titulo">Título:</label>
+    <input
+      id="titulo"
+      type="text"
+      name="titulo"
+      [(ngModel)]="libro.titulo"
+      required>
+  </div>
+
+  <div>
+    <label for="autor">Autor:</label>
+    <input
+      id="autor"
+      type="text"
+      name="autor"
+      [(ngModel)]="libro.autor"
+      required>
+  </div>
+
+  <div>
+    <label for="disponible">Disponible:</label>
+    <input
+      id="disponible"
+      type="checkbox"
+      name="disponible"
+      [(ngModel)]="libro.disponible">
+  </div>
+
+  @if (error()) {
+    <p>{{ error() }}</p>
+  }
+
+  <button type="submit" [disabled]="cargando()">Guardar</button>
+  <button type="button" (click)="volver()">Volver</button>
+
+</form>

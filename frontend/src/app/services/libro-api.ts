@@ -19,4 +19,8 @@ export class LibroApi {
     return this.http.get<Libro>(`${this.url}/${id}`);
   }
 
+  crear(libro: Omit<Libro, 'id'>): Observable<Libro> {
+    return this.http.post<Libro>(this.url, libro);
+  }
+
 }
