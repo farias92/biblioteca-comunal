@@ -1,0 +1,56 @@
+@base = http://localhost:3000/api
+@idLibro = 6b2cb986e1eaca8774a09498
+@idLibroPrueba = REEMPLAZAR
+
+### Listar los libros
+GET {{base}}/libros
+
+### Listar los libros disponibles
+GET {{base}}/libros?disponible=true
+
+### Obtener un libro
+GET {{base}}/libros/{{idLibro}}
+
+### Crear un libro
+POST {{base}}/libros
+Content-Type: application/json
+
+{
+  "titulo": "La metamorfosis",
+  "autor": "Franz Kafka",
+  "disponible": true
+}
+
+### Crear un libro inválido
+POST {{base}}/libros
+Content-Type: application/json
+
+{
+  "titulo": "",
+  "autor": "Franz Kafka"
+}
+
+### Actualizar un libro
+PUT {{base}}/libros/{{idLibroPrueba}}
+Content-Type: application/json
+
+{
+  "titulo": "La metamorfosis",
+  "autor": "Franz Kafka",
+  "disponible": false
+}
+
+### Eliminar un libro
+DELETE {{base}}/libros/{{idLibroPrueba}}
+
+### Eliminar un libro con préstamos asociados
+DELETE {{base}}/libros/{{idLibro}}
+
+### Consultar un identificador inválido
+GET {{base}}/libros/abc
+
+### Consultar un libro inexistente
+GET {{base}}/libros/000000000000000000000000
+
+### Consultar una ruta inexistente
+GET {{base}}/inexistente
