@@ -1,6 +1,8 @@
 @base = http://localhost:3000/api
 @idLibro = 6b2cb986e1eaca8774a09498
 @idLibroPrueba = REEMPLAZAR
+@idSocio = 6b2cb986e1eaca8774a094a4
+@idSocioPrueba = REEMPLAZAR
 
 ### Listar los libros
 GET {{base}}/libros
@@ -54,3 +56,57 @@ GET {{base}}/libros/000000000000000000000000
 
 ### Consultar una ruta inexistente
 GET {{base}}/inexistente
+
+### Listar los socios
+GET {{base}}/socios
+
+### Obtener un socio
+GET {{base}}/socios/{{idSocio}}
+
+### Crear un socio
+POST {{base}}/socios
+Content-Type: application/json
+
+{
+  "nombre": "Adriana Campos",
+  "telefono": "8888-0000",
+  "correo": "adriana@example.com",
+  "activo": true,
+  "tipoSocio": "general"
+}
+
+### Crear un socio inválido
+POST {{base}}/socios
+Content-Type: application/json
+
+{
+ "nombre": "Adriana Campos",
+  "telefono": "8888-0000",
+  "correo": "adriana@example.com",
+  "activo": true,
+  "tipoSocio": "visitante"
+}
+
+### Actualizar un socio
+PUT {{base}}/socios/{{idSocioPrueba}}
+Content-Type: application/json
+
+{
+  "nombre": "Adriana Campos",
+  "telefono": "8888-0000",
+  "correo": "adriana@example.com",
+  "activo": false,
+  "tipoSocio": "general"
+}
+
+### Eliminar un socio
+DELETE {{base}}/socios/{{idSocioPrueba}}
+
+### Eliminar un socio con préstamos asociados
+DELETE {{base}}/socios/{{idSocio}}
+
+### Consultar un identificador inválido
+GET {{base}}/socios/abc
+
+### Consultar un socio inexistente
+GET {{base}}/socios/000000000000000000000000
