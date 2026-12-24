@@ -27,10 +27,11 @@ export class LibroFormulario implements OnInit {
   error = signal<string | null>(null);
 
   ngOnInit(): void {
-    if (this.id()) {
+    const id = this.id();
+    if (id) {
       this.cargando.set(true);
 
-      this.api.obtener(Number(this.id())).subscribe({
+      this.api.obtener(id).subscribe({
         next: datos => {
           this.libro = {
             titulo: datos.titulo,
@@ -57,8 +58,10 @@ export class LibroFormulario implements OnInit {
 
     this.cargando.set(true);
 
-    (this.id()
-      ? this.api.actualizar(Number(this.id()), this.libro)
+    const id = this.id();
+
+    (id
+      ? this.api.actualizar(id, this.libro)
       : this.api.crear(this.libro)
     ).subscribe({
         
@@ -66,8 +69,8 @@ export class LibroFormulario implements OnInit {
         this.cargando.set(false);
         this.router.navigate(['/libros']);
       },
-      error: () => {
-        this.error.set('No se pudo guardar el libro.');
+      error: err => {
+        this.error.set(err.error?.error ?? 'No se pudo guardar el libro.');
         this.cargando.set(false);
       }
     });

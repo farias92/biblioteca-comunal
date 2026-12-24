@@ -8,7 +8,6 @@
   <table>
     <thead>
       <tr>
-        <th>ID</th>
         <th>Libro</th>
         <th>Socio</th>
         <th>Fecha de préstamo</th>
@@ -20,7 +19,6 @@
     <tbody>
       @for (prestamo of prestamos(); track prestamo.id) {
         <tr>
-          <td>{{ prestamo.id }}</td>
           <td>{{ buscarLibro(prestamo.idLibro) }}</td>
           <td>{{ buscarSocio(prestamo.idSocio) }}</td>
           <td>{{ prestamo.fechaPrestamo | date:'dd/MM/yyyy' }}</td>
@@ -35,7 +33,7 @@
         </tr>
       } @empty {
         <tr>
-          <td colspan="6">No hay préstamos registrados.</td>
+          <td colspan="5">No hay préstamos registrados.</td>
         </tr>
       }
     </tbody>

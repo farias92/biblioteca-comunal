@@ -2,6 +2,8 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Libro } from '../models/libro';
+import { environment } from '../../environments/environment';
+
 
 @Injectable({
   providedIn: 'root'
@@ -9,13 +11,13 @@ import { Libro } from '../models/libro';
 export class LibroApi {
 
   private http = inject(HttpClient);
-  private url = 'http://localhost:3000/libros';
+  private url = `${environment.apiUrl}/libros`;
 
   listar(): Observable<Libro[]> {
     return this.http.get<Libro[]>(this.url);
   }
 
-  obtener(id: number): Observable<Libro> {
+  obtener(id: string): Observable<Libro> {
     return this.http.get<Libro>(`${this.url}/${id}`);
   }
 
@@ -23,11 +25,11 @@ export class LibroApi {
     return this.http.post<Libro>(this.url, libro);
   }
 
-  actualizar(id: number, libro: Omit<Libro, 'id'>): Observable<Libro> {
+  actualizar(id: string, libro: Omit<Libro, 'id'>): Observable<Libro> {
     return this.http.put<Libro>(`${this.url}/${id}`, libro);
   }
 
-  eliminar(id: number): Observable<void> {
-  return this.http.delete<void>(`${this.url}/${id}`);
-}
+  eliminar(id: string): Observable<void> {
+    return this.http.delete<void>(`${this.url}/${id}`);
+  }
 }

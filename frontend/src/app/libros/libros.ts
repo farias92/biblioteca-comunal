@@ -36,14 +36,14 @@ export class Libros implements OnInit {
     });
   }
 
-  mostrarDetalle(id: number): void {
+  mostrarDetalle(id: string): void {
     this.router.navigate(['/libros', id]);
   }
 
-  editarLibro(id: number): void {
+  editarLibro(id: string): void {
     this.router.navigate(['/libros', id, 'editar']);
   }
-  eliminarLibro(id: number): void {
+  eliminarLibro(id: string): void {
     this.error.set(null);
     this.cargando.set(true);
 
@@ -52,8 +52,8 @@ export class Libros implements OnInit {
         this.libros.set(this.libros().filter(libro => libro.id !== id));
         this.cargando.set(false);
       },
-      error: () => {
-        this.error.set('No se pudo eliminar el libro.');
+      error: err => {
+        this.error.set(err.error?.error ?? 'No se pudo eliminar el libro.');
         this.cargando.set(false);
       }
     });

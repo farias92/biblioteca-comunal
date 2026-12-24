@@ -11,8 +11,7 @@
 
   <table>
     <thead>
-      <tr>
-        <th>ID</th>
+      <tr>        
         <th>Título</th>
         <th>Autor</th>
         <th>Estado</th>
@@ -22,8 +21,7 @@
 
     <tbody>
       @for (libro of libros(); track libro.id) {
-        <tr>
-          <td>{{ libro.id }}</td>
+        <tr>          
           <td>{{ libro.titulo }}</td>
           <td>{{ libro.autor }}</td>
           <td>
@@ -40,11 +38,11 @@
               (editarLibro)="editarLibro($event)"
               (eliminarLibro)="eliminarLibro($event)">
             </app-botones-libro>
-        </td>
+          </td>
         </tr>
       } @empty {
         <tr>
-          <td colspan="5">No hay libros registrados.</td>
+          <td colspan="4">No hay libros registrados.</td>
         </tr>
       }
     </tbody>

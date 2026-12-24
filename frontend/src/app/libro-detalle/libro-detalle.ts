@@ -21,7 +21,7 @@ export class LibroDetalle implements OnInit {
   error = signal<string | null>(null);
 
   ngOnInit(): void {
-    this.api.obtener(Number(this.id())).subscribe({
+    this.api.obtener(this.id()).subscribe({
       next: datos => {
         this.libro.set(datos);
         this.cargando.set(false);

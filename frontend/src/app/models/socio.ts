@@ -1,5 +1,5 @@
 export interface Socio {
-    readonly id: number;
+    readonly id: string;
     nombre: string;
     telefono: string;
     correo: string;

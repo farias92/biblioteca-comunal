@@ -56,12 +56,12 @@ export class Prestamos implements OnInit {
     });    
   }
 
-  buscarLibro(id: number): string {
+  buscarLibro(id: string): string {
     const libro = this.libros().find(libro => libro.id === id);
     return libro ? libro.titulo : 'ID ' + id;
   }
 
-  buscarSocio(id: number): string {
+  buscarSocio(id: string): string {
     const socio = this.socios().find(socio => socio.id === id);
     return socio ? socio.nombre : 'ID ' + id;
   }

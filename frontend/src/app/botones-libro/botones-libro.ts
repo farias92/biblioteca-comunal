@@ -8,9 +8,9 @@ import { Component, input, output } from '@angular/core';
 })
 export class BotonesLibro {
 
-  id = input.required<number>();
-  mostrarDetalle = output<number>();
-  editarLibro = output<number>();
-  eliminarLibro = output<number>();
+  id = input.required<string>();
+  mostrarDetalle = output<string>();
+  editarLibro = output<string>();
+  eliminarLibro = output<string>();
   
 }
