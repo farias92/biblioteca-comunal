@@ -110,3 +110,9 @@ GET {{base}}/socios/abc
 
 ### Consultar un socio inexistente
 GET {{base}}/socios/000000000000000000000000
+
+### Listar los préstamos
+GET {{base}}/prestamos
+
+### Consultar las estadísticas de préstamos
+GET {{base}}/prestamos/estadisticas
