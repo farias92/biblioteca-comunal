@@ -1,0 +1,18 @@
+<h2>Detalle del socio</h2>
+
+<div>
+  @if (cargando()) {
+    <p>Cargando...</p>
+  } @else if (error()) {
+    <p>{{ error() }}</p>
+  } @else if (socio(); as datos) {
+    <p>ID: {{ datos.id }}</p>
+    <p>Nombre: {{ datos.nombre }}</p>
+    <p>Teléfono: {{ datos.telefono }}</p>
+    <p>Correo: {{ datos.correo }}</p>
+    <p>Tipo de socio: {{ datos.tipoSocio }}</p>
+    <p>Estado: {{ datos.activo ? 'Activo' : 'Inactivo' }}</p>
+  }
+
+  <button (click)="volver()">Volver</button>
+</div>

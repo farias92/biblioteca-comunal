@@ -1,0 +1,60 @@
+<h2>{{ id() ? 'Editar socio' : 'Registrar socio' }}</h2>
+
+<form (ngSubmit)="guardarSocio()">
+  <div>
+    <label for="nombre">Nombre:</label>
+    <input
+      id="nombre"
+      type="text"
+      name="nombre"
+      [(ngModel)]="socio.nombre"
+      required>
+  </div>
+
+  <div>
+    <label for="telefono">Teléfono:</label>
+    <input
+      id="telefono"
+      type="text"
+      name="telefono"
+      [(ngModel)]="socio.telefono"
+      required>
+  </div>
+
+  <div>
+    <label for="correo">Correo:</label>
+    <input
+      id="correo"
+      type="email"
+      name="correo"
+      [(ngModel)]="socio.correo"
+      required>
+  </div>
+
+  <div>
+    <label for="tipoSocio">Tipo de socio:</label>
+    <select
+      id="tipoSocio"
+      name="tipoSocio"
+      [(ngModel)]="socio.tipoSocio">
+      <option value="general">General</option>
+      <option value="estudiante">Estudiante</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="activo">Activo:</label>
+    <input
+      id="activo"
+      type="checkbox"
+      name="activo"
+      [(ngModel)]="socio.activo">
+  </div>
+
+  @if (error()) {
+    <p>{{ error() }}</p>
+  }
+
+  <button type="submit" [disabled]="cargando()">Guardar</button>
+  <button type="button" (click)="volver()">Volver</button>
+</form>

@@ -1,0 +1,14 @@
+p {
+  text-align: center;
+}
+
+button {
+  display: block;
+  margin: 15px auto;
+  background-color: #1F3557;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+}

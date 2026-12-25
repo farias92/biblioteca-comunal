@@ -1,0 +1,46 @@
+form {
+  width: 90%;
+  max-width: 500px;
+  margin: 20px auto;
+  padding: 20px;
+  background-color: #E9EDF2;
+  border: 1px solid #828A94;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+
+form div {
+  margin-bottom: 15px;
+}
+
+label {
+  color: #1F3557;
+  font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"],
+select {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  border: 1px solid #828A94;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+
+button {
+  background-color: #1F3557;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  margin-right: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+p {
+  color: #1F3557;
+  font-weight: bold;
+}

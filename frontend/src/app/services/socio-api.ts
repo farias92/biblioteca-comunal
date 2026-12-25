@@ -16,4 +16,20 @@ export class SocioApi {
     return this.http.get<Socio[]>(this.url);
   }
 
+  obtener(id: string): Observable<Socio> {
+    return this.http.get<Socio>(`${this.url}/${id}`);
+  }
+
+  crear(socio: Omit<Socio, 'id'>): Observable<Socio> {
+    return this.http.post<Socio>(this.url, socio);
+  }
+
+  actualizar(id: string, socio: Omit<Socio, 'id'>): Observable<Socio> {
+    return this.http.put<Socio>(`${this.url}/${id}`, socio);
+  }
+
+  eliminar(id: string): Observable<void> {
+    return this.http.delete<void>(`${this.url}/${id}`);
+  }
+
 }

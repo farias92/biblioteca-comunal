@@ -5,6 +5,8 @@
 } @else if (error()) {
   <p>{{ error() }}</p>
 } @else {
+  <button routerLink="/socios/nuevo">Registrar socio</button>
+
   <table>
     <thead>
       <tr>
@@ -13,6 +15,7 @@
         <th>Correo</th>
         <th>Tipo de socio</th>
         <th>Estado</th>
+        <th>Acciones</th>
       </tr>
     </thead>
 
@@ -24,10 +27,18 @@
           <td>{{ socio.correo }}</td>
           <td>{{ socio.tipoSocio }}</td>
           <td>{{ socio.activo ? 'Activo' : 'Inactivo' }}</td>
+          <td>
+            <app-botones-socio
+              [id]="socio.id"
+              (mostrarDetalle)="mostrarDetalle($event)"
+              (editarSocio)="editarSocio($event)"
+              (eliminarSocio)="eliminarSocio($event)">
+            </app-botones-socio>
+          </td>
         </tr>
       } @empty {
         <tr>
-          <td colspan="5">No hay socios registrados.</td>
+          <td colspan="6">No hay socios registrados.</td>
         </tr>
       }
     </tbody>
